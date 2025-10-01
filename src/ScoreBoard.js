@@ -9,23 +9,22 @@ const ScoreBoard = ({ id, color, addHistory, resetAllSignal, wideMode }) => {
   );
   const [showConfirm, setShowConfirm] = useState(false);
 
-  // 🔄 Reset when parent sends resetAllSignal
   useEffect(() => {
     if (resetAllSignal > 0) setPoints(0);
   }, [resetAllSignal]);
 
-  const increase = () => {
+  const increase = (val = 1) => {
     setPoints((p) => {
-      const newPoints = p + 1;
-      addHistory(`${teamName || `Team ${id + 1}`} +1 ➜ ${newPoints}`);
+      const newPoints = p + val;
+      addHistory(`${teamName || `Team ${id + 1}`} +${val} ➜ ${newPoints}`);
       return newPoints;
     });
   };
 
-  const decrease = () => {
+  const decrease = (val = 1) => {
     setPoints((p) => {
-      const newPoints = p - 1;
-      addHistory(`${teamName || `Team ${id + 1}`} -1 ➜ ${newPoints}`);
+      const newPoints = p - val;
+      addHistory(`${teamName || `Team ${id + 1}`} -${val} ➜ ${newPoints}`);
       return newPoints;
     });
   };
@@ -41,18 +40,24 @@ const ScoreBoard = ({ id, color, addHistory, resetAllSignal, wideMode }) => {
       style={{
         ...styles.container,
         backgroundColor: color,
-        width: wideMode ? "410px" : "310px", // slightly larger
-        padding: "50px",                     // slightly larger padding
+        width: wideMode ? "410px" : "310px",
+        padding: "50px",
       }}
     >
       <h1 style={styles.points}>{points}</h1>
-      <div>
-        <button onClick={increase} style={styles.button}>+</button>
-        <button onClick={decrease} style={styles.button}>-</button>
+
+      {/* Buttons in 2x2 grid */}
+      <div style={styles.buttonGrid}>
+        <button onClick={() => increase(1)} style={styles.smallButton}>+</button>
+        <button onClick={() => decrease(1)} style={styles.smallButton}>-</button>
+        <button onClick={() => increase(10)} style={styles.smallButton}>+10</button>
+        <button onClick={() => decrease(10)} style={styles.smallButton}>-10</button>
       </div>
+
       <button onClick={() => setShowConfirm(true)} style={styles.resetButton}>
         Reset
       </button>
+
       <input
         type="text"
         placeholder="Enter Team Name"
@@ -61,7 +66,6 @@ const ScoreBoard = ({ id, color, addHistory, resetAllSignal, wideMode }) => {
         style={styles.input}
       />
 
-      {/* Confirm modal */}
       {showConfirm && (
         <div style={styles.modalBackdrop}>
           <div style={styles.modal}>
@@ -85,21 +89,30 @@ const styles = {
     boxShadow: "0 15px 20px rgba(0,0,0,0.4)",
     transition: "width 0.3s ease",
   },
-  points: { fontSize: "70px", margin: "15px 0" },
-  button: {
-    padding: "16px 22px",
-    margin: "5px",
-    fontSize: "28px",
-    borderRadius: "8px",
+  points: { fontSize: "120px", margin: "15px 0" },
+  buttonGrid: {
+    display: "grid",
+    gridTemplateColumns: "max-content max-content",
+    gap: "10px 5px",
+    justifyContent:"center",
+    justifyItems: "center",
+    margin:"0"
+  },
+  smallButton: {
+    padding: "5px 5px",
+    fontSize: "15px",
+    borderRadius: "6px",
     border: "none",
     cursor: "pointer",
-    backgroundColor: "#fff",
+    backgroundColor: "#fcf9faff",
     color: "#333",
+    border:"1px solid black",
     fontWeight: "bold",
+    width: "50px",
   },
   resetButton: {
     padding: "12px 18px",
-    marginTop: "18px",
+    marginTop: "10px",
     backgroundColor: "#d11818ff",
     color: "#fff",
     border: "none",
@@ -114,7 +127,8 @@ const styles = {
     borderRadius: "8px",
     border: "1px solid #ccc",
     textAlign: "center",
-    fontSize: "18px",
+    fontSize: "20px",
+    fontWeight:"bold"
   },
   modalBackdrop: {
     position: "fixed",

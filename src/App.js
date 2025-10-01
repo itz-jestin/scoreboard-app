@@ -42,11 +42,10 @@ function App() {
     "#2C3D73",
     "#6B3F69",
     "#6bb77b",
-    "#F39F9F",
-    "#a1a1a1ff",
+    "#f5a800ff",
+    "#6d3abeff",
   ];
 
-  // 🔹 Inject CSS Keyframes for floating animation
   useEffect(() => {
     const styleSheet = document.styleSheets[0];
     const keyframes = `
@@ -63,7 +62,6 @@ function App() {
     <div style={styles.app}>
       <div style={styles.background}></div>
 
-      {/* HEADER */}
       <header style={styles.header}>
         <div style={styles.logoTitle}>
           <img src="logo.png" alt="logo" style={styles.logo} />
@@ -74,9 +72,7 @@ function App() {
         </button>
       </header>
 
-      {/* SCOREBOARDS */}
       <main style={styles.boardContainer}>
-        {/* Animated background shapes */}
         <div style={styles.shapesWrapper}>
           {[...Array(12)].map((_, i) => (
             <div
@@ -113,7 +109,6 @@ function App() {
         ))}
       </main>
 
-      {/* FOOTER */}
       <footer style={styles.footer}>
         <p style={styles.fullscreenNote}>
           Press '2' to toggle fullscreen & enlarge
@@ -121,7 +116,6 @@ function App() {
         CREATED BY JESTIN MONACHAN
       </footer>
 
-      {/* History Modal */}
       {showHistory && (
         <div style={styles.modalBackdrop}>
           <div style={styles.modal}>
@@ -166,7 +160,7 @@ const styles = {
     left: 0,
     width: "100%",
     height: "100%",
-    backgroundColor: "#236bc2a4",
+    backgroundColor: "#358bf5a4",
     backgroundSize: "cover",
     backgroundPosition: "center",
     zIndex: -1,
@@ -217,8 +211,8 @@ const styles = {
     display: "grid",
     gridTemplateColumns: "repeat(3, 1fr)",
     justifyItems: "center",
-    gap: "20px",           // increased gap
-    padding: "100px 20px 20px 20px", // space under navbar
+    gap: "20px",
+    padding: "100px 20px 20px 20px",
     position: "relative",
   },
   shapesWrapper: {
